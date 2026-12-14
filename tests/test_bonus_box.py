@@ -377,7 +377,7 @@ class BonusBoxSwitchTest(AppTestCase):
     def test_the_switch_sits_above_the_categories_and_is_remembered(self):
         section = self.html[self.html.index('<div id="offers-items"') : self.html.index('<div id="offers-suggestions"')]
         self.assertIn('<input type="checkbox" id="offers-personal-only" role="switch">', section)
-        self.assertLess(section.index('id="offers-categories"'), section.index('id="offers-personal"'), "beide in de filterzijbalk")
+        self.assertLess(section.index('id="offers-personal"'), section.index('id="offers-categories"'), "beide in de filterzijbalk")
         self.assertIn('data-i18n="offers.personal.switch"', section)
         self.assertIn('localStorage.setItem(OFFERS_PERSONAL_KEY, on ? "1" : "0")', self.script)
         self.assertIn('$("#offers-personal-only").addEventListener("change"', self.script)

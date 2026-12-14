@@ -2,6 +2,19 @@
 
 Elke release heeft hier een eigen kopje `## vX.Y.Z` en wordt bij het mergen naar `main` automatisch een GitHub release (zie [Releases](#releases)). De tekst onder het kopje is de release-tekst op GitHub; een stabiele release krijgt de teksten van alle versies sinds de vorige stabiele release.
 
+## v4.33.10
+
+*English summary: In the filter sidebar of the offers, the lists of categories and brands now sit at the bottom, below the switches, the minimum discount, the price per unit and the Store heading. The lists take a lot of room, so the other filters no longer disappear below them. **Clear all** still closes the sidebar.*
+
+### Gewijzigd in 4.33.10
+
+- **Categorieën en merken onderaan de filterzijbalk.** De lijsten met categorieën en merken stonden bovenaan de zijbalk van de aanbiedingen en duwden de schakelaars (**Eerder gekocht**, **Laagste prijs in een jaar**, **Zelden in de aanbieding**), de **Minimale korting**, de **Prijs per eenheid** en het kopje **Winkel** buiten beeld. Ze staan nu onder die knoppen, en **Alles wissen** sluit de zijbalk nog steeds af.
+
+### Tests in 4.33.10
+
+- `tests/test_cards_ui.py`: de volgorde in de zijbalk, met de schakelaars en de velden boven de lijsten en **Alles wissen** als laatste.
+- `tests/test_bonus_box.py`: de schakelaar **Alleen Bonus Box** staat boven de categorieën.
+
 ## v4.33.9
 
 *English summary: The basket check no longer proposes a product that only matches the word "blokjes". For "2 blokjes diepvriesgember" and "2 blokjes diepvriesknoflook" Albert Heijn's suggestion was "Meester & Zn. Gerookte spekreepjes" for both lines. Mealie had not analysed those lines, and MealieShopper did not know "blokjes" as a unit, so the ingredient became "blokjes diepvriesgember". Albert Heijn does not know "diepvriesgember" and searched on "blokjes" alone, which gives bacon and ham cubes and stock cubes. "blokje" and "blokjes" are now units, like "plakjes" and "teentjes", and the store is searched for the ingredient itself. Where the store does not know that name, as Albert Heijn does not know "diepvriesgember", the line shows as not found with the search field, at the top of the check list, instead of with a wrong product. In the cook view "2 blokjes" is now bold like other amounts. A recipe that was imported through MealieShopper before this version keeps the ingredient "blokjes diepvriesgember" in Mealie; fix that line in Mealie or pick the right product once with "Change" in the check list; the app remembers that choice.*

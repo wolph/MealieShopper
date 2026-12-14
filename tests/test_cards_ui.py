@@ -86,6 +86,25 @@ class OffersToolsTest(unittest.TestCase):
         self.assertIn('<ul class="offer-facet" id="offers-categories"></ul>', HTML)
         self.assertNotIn("offer-cats--scroll", HTML + CSS)
 
+    def test_the_long_lists_sit_below_the_switches(self):
+        # 2026-12-14: de lijsten met categorieen en merken nemen veel ruimte in, dus ze staan onder de schakelaars, de
+        # schuifjes en het kopje Winkel, en Alles wissen sluit de zijbalk af.
+        aside = HTML[HTML.index('<aside class="offers-filters"') : HTML.index("</aside>", HTML.index('<aside class="offers-filters"'))]
+        order = [
+            aside.index(marker)
+            for marker in (
+                'id="offers-filter-bought"',
+                'id="offers-filter-discount"',
+                'id="offers-filter-unit-price"',
+                'id="offers-good-only"',
+                'id="offers-categories"',
+                'id="offers-filter-brand-search"',
+                'id="offers-filter-brands"',
+                'id="offers-filters-clear"',
+            )
+        ]
+        self.assertEqual(order, sorted(order))
+
     def test_the_card_foot_has_two_icon_buttons_with_their_names(self):
         foot = function_source(OFFERS, "offerCardFoot")
         self.assertIn('class="icon-button offer-card__compare" type="button" data-compare=', foot)
